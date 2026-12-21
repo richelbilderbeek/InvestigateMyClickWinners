@@ -307,18 +307,18 @@ void ribi::imcw::QtMainDialog::on_button_run_clicked() noexcept
 
   assert(s.is_done());
   #if QWT_VERSION >= 0x060100 || !WIN32
-  m_curve_company_compensation_plan.setData(new QwtPointArrayData(&ts[0],&company_balance_compensation_plan[0],company_balance_compensation_plan.size()));
-  m_curve_company_holding.setData(new QwtPointArrayData(&ts[0],&company_balance_holding[0],company_balance_holding.size()));
-  m_curve_company_reserves.setData(new QwtPointArrayData(&ts[0],&company_balance_reserves[0],company_balance_reserves.size()));
-  m_curve_company_undistributed.setData(new QwtPointArrayData(&ts[0],&company_balance_undistributed[0],company_balance_undistributed.size()));
-  m_curve_focal_person_balance.setData(new QwtPointArrayData(&ts[0],&focal_person_balance_values[0],focal_person_balance_values.size()));
-  m_curve_focal_person_bank_wallet.setData(new QwtPointArrayData(&ts[0],&focal_person_bank_wallets_values[0],focal_person_bank_wallets_values.size()));
-  m_curve_focal_person_shop_wallet.setData(new QwtPointArrayData(&ts[0],&focal_person_shop_wallets_values[0],focal_person_shop_wallets_values.size()));
-  m_curve_focal_person_winners.setData(new QwtPointArrayData(&ts[0],&focal_person_winners_values[0],focal_person_winners_values.size()));
-  m_curve_other_person_balance.setData(new QwtPointArrayData(&ts[0],&other_person_balance_values[0],other_person_balance_values.size()));
-  m_curve_other_person_bank_wallet.setData(new QwtPointArrayData(&ts[0],&other_person_bank_wallets_values[0],other_person_bank_wallets_values.size()));
-  m_curve_other_person_shop_wallet.setData(new QwtPointArrayData(&ts[0],&other_person_shop_wallets_values[0],other_person_shop_wallets_values.size()));
-  m_curve_other_person_winners.setData(new QwtPointArrayData(&ts[0],&other_person_winners_values[0],other_person_winners_values.size()));
+  m_curve_company_compensation_plan.setData(new QwtPointArrayData(ts.data(),company_balance_compensation_plan.data(),company_balance_compensation_plan.size()));
+  m_curve_company_holding.setData(new QwtPointArrayData(ts.data(),company_balance_holding.data(),company_balance_holding.size()));
+  m_curve_company_reserves.setData(new QwtPointArrayData(ts.data(),company_balance_reserves.data(),company_balance_reserves.size()));
+  m_curve_company_undistributed.setData(new QwtPointArrayData(ts.data(),company_balance_undistributed.data(),company_balance_undistributed.size()));
+  m_curve_focal_person_balance.setData(new QwtPointArrayData(ts.data(),focal_person_balance_values.data(),focal_person_balance_values.size()));
+  m_curve_focal_person_bank_wallet.setData(new QwtPointArrayData(ts.data(),focal_person_bank_wallets_values.data(),focal_person_bank_wallets_values.size()));
+  m_curve_focal_person_shop_wallet.setData(new QwtPointArrayData(ts.data(),focal_person_shop_wallets_values.data(),focal_person_shop_wallets_values.size()));
+  m_curve_focal_person_winners.setData(new QwtPointArrayData(ts.data(),focal_person_winners_values.data(),focal_person_winners_values.size()));
+  m_curve_other_person_balance.setData(new QwtPointArrayData(ts.data(),other_person_balance_values.data(),other_person_balance_values.size()));
+  m_curve_other_person_bank_wallet.setData(new QwtPointArrayData(ts.data(),other_person_bank_wallets_values.data(),other_person_bank_wallets_values.size()));
+  m_curve_other_person_shop_wallet.setData(new QwtPointArrayData(ts.data(),other_person_shop_wallets_values.data(),other_person_shop_wallets_values.size()));
+  m_curve_other_person_winners.setData(new QwtPointArrayData(ts.data(),other_person_winners_values.data(),other_person_winners_values.size()));
   #else
   m_curve.setData(&v_x[0],&v_y[0],v_y.size());
   #endif

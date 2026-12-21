@@ -17,7 +17,8 @@ int ribi::imcw::calculate_n_winners(const winner_package_name name)
     case winner_package_name::junior   : return  5;
     case winner_package_name::senior   : return 10;
     case winner_package_name::master   : return 25;
-    case winner_package_name::executive: return 50;
+    case winner_package_name::executive: break;
   }
-  return 0;
+  assert(name == winner_package_name::executive);
+  return 50;
 }

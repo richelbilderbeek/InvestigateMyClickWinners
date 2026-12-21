@@ -11,4 +11,5 @@ SOURCES +=  \
     $$PWD/simulation_parameters_test.cpp \
     $$PWD/winner_test.cpp \
     $$PWD/winner_package_test.cpp \
-    $$PWD/money_test.cpp
+    $$PWD/money_test.cpp \
+    $$PWD/coverage_test.cpp

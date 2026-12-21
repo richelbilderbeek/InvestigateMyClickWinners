@@ -157,9 +157,6 @@ struct company
   std::vector<std::reference_wrapper<winner>> collect_winners() noexcept;
 
   ///Collect all Winners that are active from all customers
-  std::vector<std::reference_wrapper<winner>> collect_active_winners(
-    const boost::gregorian::date& d
-  ) noexcept;
 
   ///Distribute the net profit of the Winners
   void distribute_net_profit_winners(

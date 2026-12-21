@@ -207,25 +207,6 @@ std::vector<std::reference_wrapper<ribi::imcw::winner>> ribi::imcw::company::col
   return v;
 }
 
-std::vector<std::reference_wrapper<ribi::imcw::winner>> ribi::imcw::company::collect_active_winners(
-  const boost::gregorian::date& d
-) noexcept
-{
-  std::vector<std::reference_wrapper<winner>> v;
-  for (auto& p: m_customers)
-  {
-    if (p.get().has_active_winners(d)) {
-      std::vector<winner>& winners = p.get().get_winners();
-      std::copy(
-        std::begin(winners),
-        std::end(winners),
-        std::back_inserter(v)
-      );
-    }
-  }
-  return v;
-}
-
 int ribi::imcw::company::count_active_customers(
   const boost::gregorian::date& d
 ) const noexcept
@@ -360,14 +341,7 @@ void ribi::imcw::company::distribute_net_profit_compensation_plan(
     );
   }
 
-  if (m_verbose)
-  {
-    std::clog
-      << "Distributing " << total_money << " over the winners\n"
-      << "n_winners: " << n_winners << '\n'
-      << "income_per_winners_euros: " << income_per_winners_euros << " \n"
-    ;
-  }
+  if (m_verbose) { std::clog << "Distributing " << total_money << " over the winners\n" << "n_winners: " << n_winners << '\n' << "income_per_winners_euros: " << income_per_winners_euros << " \n"; }
   */
 }
 
@@ -431,14 +405,7 @@ void ribi::imcw::company::distribute_net_profit_winners(
     );
   }
 
-  if (m_verbose)
-  {
-    std::clog
-      << "Distributing " << total_money << " over the winners\n"
-      << "n_winners: " << n_winners << '\n'
-      << "income_per_winners_euros: " << income_per_winners_euros << " \n"
-    ;
-  }
+  if (m_verbose) { std::clog << "Distributing " << total_money << " over the winners\n" << "n_winners: " << n_winners << '\n' << "income_per_winners_euros: " << income_per_winners_euros << " \n"; }
 }
 
 bool ribi::imcw::company::is_customer(const person& p) const noexcept
