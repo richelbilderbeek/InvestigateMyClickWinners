@@ -8,6 +8,7 @@
 #include "helper.h"
 #include "clickcard.h"
 #include "buy_winners_strategy.h"
+#include "transfer_strategy.h"
 
 using namespace ribi::imcw;
 
@@ -108,6 +109,23 @@ BOOST_AUTO_TEST_CASE(imcw_person)
     p.get_winners().clear();
     //There is no money to transfer
     BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
+    //There is money to transfer
+    p.get_bank_wallet().set_value(money(10.0));
+    BOOST_CHECK( p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
+  }
+  //A person can also transfer his/her money on the last day the ClickCard is valid,
+  //but only if there is money to transfer
+  {
+    bank b;
+    person p("Mrs B");
+    company mcw;
+    mcw.buy_winner_package(p,winner_package_name::starter,p.get_balance(),b,date(2015,6,15));
+    const auto will_transfer = before_expiration_of_click_card();
+    BOOST_CHECK(!will_transfer(p,date(2016,6,30)));
+    p.get_bank_wallet().set_value(money(10.0));
+    BOOST_CHECK(!will_transfer(p,date(2016,6,29)));
+    BOOST_CHECK( will_transfer(p,date(2016,6,30)));
+    BOOST_CHECK(!will_transfer(p,date(2016,7, 1)));
   }
   //A person buying a starter winner package has to pay 100 euros
   {
