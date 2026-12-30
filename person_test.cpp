@@ -107,11 +107,12 @@ BOOST_AUTO_TEST_CASE(imcw_person)
     //Still has winners
     BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
     p.get_winners().clear();
-    //There is no money to transfer
     BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
-    //There is money to transfer
+    //The ClickCard has expired, but there is no money to transfer
+    BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(2)));
+    //The ClickCard has expired and there is money to transfer
     p.get_bank_wallet().set_value(money(10.0));
-    BOOST_CHECK( p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
+    BOOST_CHECK( p.will_tranfer(c.get_today() + boost::gregorian::years(2)));
   }
   //A person can also transfer his/her money on the last day the ClickCard is valid,
   //but only if there is money to transfer
