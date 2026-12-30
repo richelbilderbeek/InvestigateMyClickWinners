@@ -106,9 +106,8 @@ BOOST_AUTO_TEST_CASE(imcw_person)
     //Still has winners
     BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
     p.get_winners().clear();
-    #ifdef FIX_ISSUE_12
+    //There is no money to transfer
     BOOST_CHECK(!p.will_tranfer(c.get_today() + boost::gregorian::years(1) + boost::gregorian::days(1)));
-    #endif // FIX_ISSUE_12
   }
   //A person buying a starter winner package has to pay 100 euros
   {
