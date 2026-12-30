@@ -31,7 +31,7 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R3.1 | The code is at <https://github.com/richelbilderbeek/InvestigateMyClickWinners> | Done | [1](https://github.com/richelbilderbeek/InvestigateMyClickWinners) |
+| R3.1 | The code is in [a public repository](https://github.com/richelbilderbeek/InvestigateMyClickWinners) | Done | [1](https://github.com/richelbilderbeek/InvestigateMyClickWinners) |
 | R3.2 | Written in C++ | Done | [1](https://github.com/richelbilderbeek/InvestigateMyClickWinners/blob/main/main.cpp) |
 | R3.3 | InvestigateMyClickWinners is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/InvestigateMyClickWinners/blob/main/LICENSE) |
 
