@@ -98,13 +98,21 @@ BOOST_AUTO_TEST_CASE(imcw_coverage_simulation)
       person("Mister X", start + boost::gregorian::years(2)),
       { person("Mister Y", start + boost::gregorian::years(1)) },
       start,
-      start + boost::gregorian::months(15),
+      //Long enough to transfer money, for any start date
+      start + boost::gregorian::months(36),
       "100.0",
       "100.0",
       42
     );
     simulation s(parameters);
-    while (!s.is_done()) { s.do_timestep(); }
+    bool has_transferred{false};
+    while (!s.is_done())
+    {
+      const money before{s.get_focal_person().get_balance().get_value()};
+      s.do_timestep();
+      if (s.get_focal_person().get_balance().get_value() > before) { has_transferred = true; }
+    }
+    BOOST_CHECK(has_transferred);
     BOOST_CHECK(!s.get_version().empty());
     BOOST_CHECK(!s.get_version_history().empty());
   }
