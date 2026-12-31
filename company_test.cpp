@@ -178,13 +178,13 @@ BOOST_AUTO_TEST_CASE(imcw_company)
     BOOST_CHECK(p.get_bank_wallet().get_value() == money(87.50));
     BOOST_CHECK(p.get_shop_wallet().get_value() ==  money(2.50));
   }
-  #ifdef FIX_ISSUE_22
   //Winners end when exceeding 50 euros and are converted to
   //a new Winner, BankWallet and ShopWallet,
   //as customer does automatically buy new Winners
   {
     bank b;
-    calendar c;
+    //The ClickCard must be valid to buy Winners
+    calendar c(date(2015,7,31));
     person p("Mr J");
     company mcw;
     date start_date(2015,6,15);
@@ -228,5 +228,4 @@ BOOST_AUTO_TEST_CASE(imcw_company)
     BOOST_CHECK(p.get_bank_wallet().get_value() == money(7.50));
     BOOST_CHECK(p.get_shop_wallet().get_value() == money(2.50));
   }
-  #endif // FIX_ISSUE_22
 }
