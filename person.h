@@ -76,6 +76,10 @@ public:
   ///the purchase of a ClickCard
   bool has_active_winners(const date& d) const noexcept;
 
+  ///Has the first ClickCard started on or before this day?
+  ///This is also true when all ClickCards have expired
+  bool has_started(const date& d) const noexcept;
+
   bool has_valid_click_card(const date& d) const noexcept;
 
   ///person pays for a ClickCard

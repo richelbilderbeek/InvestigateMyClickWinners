@@ -99,6 +99,14 @@ bool ribi::imcw::person::has_active_winners(const date& d) const noexcept
   return cnt > 0;
 }
 
+bool ribi::imcw::person::has_started(const date& d) const noexcept
+{
+  return std::any_of(
+    std::begin(m_click_cards), std::end(m_click_cards),
+    [d](const click_card& c) { return c.get_start_date() <= d; }
+  );
+}
+
 bool ribi::imcw::person::has_valid_click_card(const date& d) const noexcept
 {
   for (const auto c: m_click_cards) {

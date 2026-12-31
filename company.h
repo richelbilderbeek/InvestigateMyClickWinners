@@ -154,7 +154,11 @@ struct company
   bool m_verbose;
 
   ///Collect all Winners from all customers
-  std::vector<std::reference_wrapper<winner>> collect_winners() noexcept;
+  ///of which the first ClickCard has started.
+  ///Winners keep having an income when all ClickCards have expired
+  std::vector<std::reference_wrapper<winner>> collect_winners(
+    const boost::gregorian::date& the_day
+  ) noexcept;
 
   ///Collect all Winners that are active from all customers
 

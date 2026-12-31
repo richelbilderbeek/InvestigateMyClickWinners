@@ -192,11 +192,15 @@ void ribi::imcw::company::buy_winner_package(
 
 }
 
-std::vector<std::reference_wrapper<ribi::imcw::winner>> ribi::imcw::company::collect_winners() noexcept
+std::vector<std::reference_wrapper<ribi::imcw::winner>> ribi::imcw::company::collect_winners(
+  const boost::gregorian::date& the_day
+) noexcept
 {
   std::vector<std::reference_wrapper<winner>> v;
   for (auto& p: m_customers)
   {
+    //No income before the first ClickCard has started
+    if (!p.get().has_started(the_day)) { continue; }
     std::vector<winner>& winners = p.get().get_winners();
     std::copy(
       std::begin(winners),
@@ -353,8 +357,8 @@ void ribi::imcw::company::distribute_net_profit_winners(
   calendar& the_calendar
 ) noexcept
 {
-  //Collect the Winners from all customers
-  std::vector<std::reference_wrapper<winner>> winners = collect_winners();
+  //Collect the Winners from all customers that have started
+  std::vector<std::reference_wrapper<winner>> winners = collect_winners(the_calendar.get_today());
 
   //Distribute the money over the winners
   //const int n_winners{count_winners()};
